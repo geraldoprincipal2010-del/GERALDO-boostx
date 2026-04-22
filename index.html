@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GERALDO OPT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0F0F0F;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            padding: 20px 16px 40px;
+            color: #D4A574;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.light {
+            background-color: #F0F0F0;
+            color: #B8865B;
+        }
+        body.light .section-card {
+            background-color: #FFFFFF;
+            border-color: #DDD;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        body.light .section-title {
+            color: #B8865B;
+            border-left-color: #B8865B;
+        }
+        body.light .info-card {
+            background-color: #F8F8F8;
+            border-color: #E0E0E0;
+        }
+        body.light .info-label {
+            color: #B8865B;
+        }
+        body.light .info-label i {
+            color: #B8865B;
+        }
+        body.light .info-value {
+            color: #B8865B;
+        }
+        body.light .progress-card {
+            background-color: #F8F8F8;
+            border-color: #E0E0E0;
+        }
+        body.light .progress-label {
+            color: #B8865B;
+        }
+        body.light .progress-label i {
+            color: #B8865B;
+        }
+        body.light .progress-value {
+            color: #B8865B;
+        }
+        body.light .progress-bar {
+            background-color: #E0E0E0;
+        }
+        body.light .progress-fill {
+            background-color: #B8865B;
+        }
+        body.light .half-card {
+            background-color: #F8F8F8;
+            border-color: #E0E0E0;
+        }
+        body.light .half-card .battery-percent {
+            color: #B8865B;
+        }
+        body.light .half-card .network-type {
+            color: #B8865B;
+        }
+        body.light .half-card .network-sub {
+            color: #888;
+        }
+        body.light .half-card .card-icon {
+            color: #B8865B;
+        }
+        body.light .theme-btn {
+            background: #FFFFFF;
+            border-color: #B8865B;
+        }
+        body.light .theme-btn i {
+            color: #B8865B;
+        }
+        body.light .modal-content {
+            background: #FFFFFF;
+            border-color: #B8865B;
+        }
+        body.light .modal-content h3 {
+            color: #B8865B;
+        }
+        body.light .modal-content p {
+            color: #B8865B;
+        }
+        body.light .modal-close {
+            background: #B8865B;
+            color: #FFFFFF;
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            background: #1A1A1A;
+            border: 1px solid #D4A574;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .theme-btn i {
+            font-size: 20px;
+            color: #D4A574;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .dashboard-title {
+            font-size: 12px;
+            color: #D4A574;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+        .app-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #D4A574;
+        }
+        .app-id {
+            font-size: 13px;
+            color: #D4A574;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-family: monospace;
+        }
+
+        .section-card {
+            background-color: #1A1A1A;
+            border-radius: 20px;
+            border: 1px solid #2A2A2A;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #D4A574;
+            margin-bottom: 14px;
+            border-left: 3px solid #D4A574;
+            padding-left: 10px;
+        }
+
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .info-card {
+            background-color: #252525;
+            border-radius: 14px;
+            border: 1px solid #333;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 60px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #D4A574;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-label i {
+            color: #D4A574;
+            width: 14px;
+            font-size: 12px;
+        }
+        .info-value {
+            font-size: 12px;
+            font-weight: 500;
+            color: #D4A574;
+            text-align: right;
+        }
+
+        .progress-card {
+            background-color: #252525;
+            border-radius: 14px;
+            border: 1px solid #333;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 60px;
+        }
+        .progress-card .progress-label {
+            font-size: 12px;
+            color: #D4A574;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .progress-card .progress-label i {
+            color: #D4A574;
+        }
+        .progress-card .progress-bar {
+            background-color: #3A3A3A;
+            border-radius: 6px;
+            height: 4px;
+            width: 100%;
+            overflow: hidden;
+            margin: 4px 0;
+        }
+        .progress-card .progress-fill {
+            background-color: #D4A574;
+            height: 100%;
+            width: 0%;
+            border-radius: 6px;
+        }
+        .progress-card .progress-value {
+            font-size: 10px;
+            color: #D4A574;
+            text-align: right;
+        }
+
+        .row-cards {
+            display: flex;
+            gap: 12px;
+        }
+        .half-card {
+            flex: 1;
+            background-color: #252525;
+            border-radius: 14px;
+            padding: 12px;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .half-card:active {
+            opacity: 0.7;
+        }
+        .card-icon {
+            font-size: 20px;
+            color: #D4A574;
+            margin-bottom: 6px;
+        }
+        .battery-percent {
+            font-size: 20px;
+            font-weight: bold;
+            color: #D4A574;
+        }
+        .network-type {
+            font-size: 14px;
+            font-weight: 500;
+            color: #D4A574;
+        }
+        .network-sub {
+            font-size: 10px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1A1A1A;
+            border-radius: 24px;
+            width: 85%;
+            max-width: 300px;
+            padding: 20px;
+            border: 1px solid #D4A574;
+        }
+        .modal-content h3 {
+            color: #D4A574;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .modal-content p {
+            margin: 8px 0;
+            font-size: 13px;
+            color: #D4A574;
+        }
+        .modal-close {
+            margin-top: 16px;
+            background: #D4A574;
+            border: none;
+            padding: 8px;
+            width: 100%;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #0F0F0F;
+        }
+    </style>
+</head>
+<body>
+
+<button class="theme-btn" id="themeToggle">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+</button>
+
+<div class="header">
+    <div class="dashboard-title">System Information Dashboard</div>
+    <div class="app-name">GERALDO OPT</div>
+    <div class="app-id" id="deviceId">#409EC2</div>
+</div>
+
+<!-- CARD GRANDE: DEVICE INFORMATION -->
+<div class="section-card">
+    <div class="section-title"><i class="fa-solid fa-mobile-alt"></i> Device Information</div>
+    <div class="grid-2cols">
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-mobile-alt"></i> Device Model</span><span class="info-value" id="deviceModel">SM-A032M</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-brands fa-android"></i> Android Version</span><span class="info-value" id="androidVer">13</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-building"></i> Manufacturer</span><span class="info-value" id="manufacturer">Samsung</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-code"></i> SDK</span><span class="info-value" id="sdk">33</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-tag"></i> Device Name</span><span class="info-value" id="deviceName">a03core</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-shield-alt"></i> Security Patch</span><span class="info-value" id="securityPatch">2023-10-01</span></div>
+    </div>
+</div>
+
+<!-- CARD GRANDE: DISPLAY / SCREEN -->
+<div class="section-card">
+    <div class="section-title"><i class="fa-solid fa-display"></i> Display / Screen</div>
+    <div class="grid-2cols">
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-expand"></i> Resolution</span><span class="info-value" id="resolution">720 x 1600</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-chart-simple"></i> Refresh Rate</span><span class="info-value" id="refreshRate">60 Hz</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-chart-line"></i> DPI</span><span class="info-value" id="dpi">320</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-clock"></i> Screen Time</span><span class="info-value" id="screenTime">2h 15m</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-arrows-alt"></i> Aspect Ratio</span><span class="info-value" id="aspectRatio">20:9</span></div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-rotate"></i> Orientation</span><span class="info-value" id="orientation">Portrait</span></div>
+    </div>
+</div>
+
+<!-- CARD GRANDE: SYSTEM STATISTICS -->
+<div class="section-card">
+    <div class="section-title"><i class="fa-solid fa-chart-line"></i> System Statistics</div>
+    <div class="grid-2cols">
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-microchip"></i> GPU Info</span><span class="info-value" id="gpuInfo">Mali-G52 MC2</span></div>
+        <div class="progress-card">
+            <div class="progress-label"><i class="fa-solid fa-memory"></i> RAM</div>
+            <div class="progress-value" id="ramValue">2.1 GB / 4 GB</div>
+            <div class="progress-bar"><div class="progress-fill" id="ramFill" style="width:52%"></div></div>
+        </div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-brain"></i> Processor</span><span class="info-value" id="processor">Snapdragon 680</span></div>
+        <div class="progress-card">
+            <div class="progress-label"><i class="fa-solid fa-database"></i> Storage</div>
+            <div class="progress-value" id="storageValue">18 GB / 32 GB</div>
+            <div class="progress-bar"><div class="progress-fill" id="storageFill" style="width:56%"></div></div>
+        </div>
+        <div class="info-card"><span class="info-label"><i class="fa-solid fa-cube"></i> Graphics API</span><span class="info-value" id="graphicsApi">OpenGL ES 3.2<br>Vulkan 1.1</span></div>
+        <div class="progress-card">
+            <div class="progress-label"><i class="fa-solid fa-microchip"></i> CPU Usage</div>
+            <div class="progress-value" id="cpuValue">23%</div>
+            <div class="progress-bar"><div class="progress-fill" id="cpuFill" style="width:23%"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- CARD GRANDE: BATTERY & INTERNET -->
+<div class="section-card">
+    <div class="section-title"><i class="fa-solid fa-bolt"></i> Battery & Internet</div>
+    <div class="row-cards">
+        <div class="half-card" id="batteryCard">
+            <div class="card-icon"><i class="fa-solid fa-battery-full"></i></div>
+            <div class="battery-percent" id="batteryPercent">86%</div>
+            <div class="progress-bar"><div class="progress-fill" id="batteryFill" style="width:86%"></div></div>
+            <div class="network-sub" id="batteryStatus">Carregando</div>
+        </div>
+        <div class="half-card" id="networkCard">
+            <div class="card-icon"><i class="fa-solid fa-wifi"></i></div>
+            <div class="network-type" id="networkType">Wi-Fi</div>
+            <div class="network-sub" id="networkName">MeuWiFi_2G</div>
+            <div class="network-sub" id="networkIp">IP: 177.188.5.165</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL BATERIA -->
+<div id="modalBattery" class="modal">
+    <div class="modal-content">
+        <h3><i class="fa-solid fa-battery-full"></i> Battery Information</h3>
+        <p><i class="fa-solid fa-temperature-high"></i> Temperature: 34°C</p>
+        <p><i class="fa-solid fa-industry"></i> Technology: Li-ion</p>
+        <p><i class="fa-solid fa-heartbeat"></i> Health: Good</p>
+        <p><i class="fa-solid fa-bolt"></i> Voltage: 4,336V</p>
+        <p><i class="fa-solid fa-plug"></i> Source: AC Charger</p>
+        <button class="modal-close">CLOSE</button>
+    </div>
+</div>
+
+<!-- MODAL REDE -->
+<div id="modalNetwork" class="modal">
+    <div class="modal-content">
+        <h3 id="modalNetworkTitle"><i class="fa-solid fa-wifi"></i> Wi-Fi Information</h3>
+        <div id="modalNetworkContent"></div>
+        <button class="modal-close">CLOSE</button>
+    </div>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    let isDark = true;
+    themeBtn.onclick = () => {
+        isDark = !isDark;
+        document.body.classList.toggle('light', !isDark);
+        if (isDark) {
+            themeIcon.className = 'fa-solid fa-moon';
+        } else {
+            themeIcon.className = 'fa-solid fa-sun';
+        }
+    };
+
+    document.getElementById('deviceId').innerText = '#409EC2';
+
+    let battery = 86;
+    let charging = true;
+    let cpu = 23;
+    let ramUsed = 2.1;
+
+    setInterval(() => {
+        if(charging && battery < 100) battery = Math.min(100, battery + 0.2);
+        else if(!charging && battery > 0) battery = Math.max(0, battery - 0.3);
+        document.getElementById('batteryPercent').innerHTML = Math.floor(battery) + '%';
+        document.getElementById('batteryFill').style.width = battery + '%';
+        document.getElementById('batteryStatus').innerHTML = charging ? (battery >= 99.9 ? 'Carregado' : 'Carregando') : 'Descarregando';
+
+        cpu = Math.min(100, Math.max(0, cpu + (Math.random() * 6 - 3)));
+        document.getElementById('cpuValue').innerHTML = Math.floor(cpu) + '%';
+        document.getElementById('cpuFill').style.width = cpu + '%';
+
+        ramUsed = Math.min(3.8, Math.max(0.8, ramUsed + (Math.random() * 0.1 - 0.05)));
+        let ramPercent = (ramUsed / 4) * 100;
+        document.getElementById('ramValue').innerHTML = ramUsed.toFixed(1) + ' GB / 4 GB';
+        document.getElementById('ramFill').style.width = ramPercent + '%';
+    }, 2000);
+
+    let currentPing = 32;
+    setInterval(() => {
+        currentPing = Math.max(10, Math.min(350, currentPing + (Math.random() * 20 - 10)));
+    }, 3000);
+    function getPingStatus(ms) {
+        if(ms <= 50) return 'Excellent';
+        if(ms <= 150) return 'Good';
+        if(ms <= 250) return 'Average';
+        return 'Poor';
+    }
+
+    const modalBattery = document.getElementById('modalBattery');
+    const modalNetwork = document.getElementById('modalNetwork');
+    document.getElementById('batteryCard').onclick = () => modalBattery.style.display = 'flex';
+    document.getElementById('networkCard').onclick = () => {
+        let pingText = `${Math.floor(currentPing)} ms - ${getPingStatus(currentPing)}`;
+        document.getElementById('modalNetworkTitle').innerHTML = '<i class="fa-solid fa-wifi"></i> Wi-Fi Information';
+        document.getElementById('modalNetworkContent').innerHTML = `
+            <p><i class="fa-solid fa-fingerprint"></i> MAC: 2C:F0:5D:8A:3E:11</p>
+            <p><i class="fa-solid fa-signal"></i> Signal: -45 dBm</p>
+            <p><i class="fa-solid fa-chart-line"></i> Frequency: 2.4 GHz</p>
+            <p><i class="fa-solid fa-gauge-high"></i> Ping: ${pingText}</p>
+            <p><i class="fa-solid fa-globe"></i> DNS: 8.8.8.8</p>
+        `;
+        modalNetwork.style.display = 'flex';
+    };
+    document.querySelectorAll('.modal-close').forEach(btn => {
+        btn.onclick = () => {
+            modalBattery.style.display = 'none';
+            modalNetwork.style.display = 'none';
+        };
+    });
+    window.onclick = (e) => {
+        if(e.target === modalBattery) modalBattery.style.display = 'none';
+        if(e.target === modalNetwork) modalNetwork.style.display = 'none';
+    };
+</script>
+</body>
+</html>
